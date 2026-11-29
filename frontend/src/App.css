@@ -33,7 +33,7 @@
 }
 
 html.light-mode .app-navbar {
-    background-color: #F8F9FC !important;
+    background-color: #0085AA !important;
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
@@ -52,11 +52,11 @@ html.light-mode .app-navbar {
 }
 
 html.light-mode .navbar-brand-styled {
-    color: #0D9488 !important;
+    color: #FFFFFF !important;
 }
 
 html.light-mode .navbar-brand-styled:hover {
-    color: #0F766E !important;
+    color: rgba(255, 255, 255, 0.85) !important;
 }
 
 /* Navigation Links — Solid Color (Dark Mode) */
@@ -85,18 +85,18 @@ html.light-mode .navbar-brand-styled:hover {
 /* Navigation Links — Green in Light Mode (Matching Hero) */
 html.light-mode .navbar-nav .nav-item-colored,
 html.light-mode .navbar-nav .nav-link.nav-item-colored {
-    color: #0D9488 !important;
+    color: #FFFFFF !important;
 }
 
 html.light-mode .navbar-nav .nav-item-colored:hover {
-    color: #0F766E !important;
-    background-color: rgba(13, 148, 136, 0.1);
+    color: #FFFFFF !important;
+    background-color: rgba(255, 255, 255, 0.16);
 }
 
 html.light-mode .navbar-nav .nav-item-colored.active {
-    color: #FFFFFF !important;
-    background-color: #0D9488 !important;
-    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.3);
+    color: #0085AA !important;
+    background-color: #FFFFFF !important;
+    box-shadow: none;
 }
 
 /* Nav Logout link */
@@ -120,11 +120,11 @@ html.light-mode .navbar-nav .nav-item-colored.active {
 }
 
 html.light-mode .custom-navbar-toggler {
-    border-color: #0D9488 !important;
+    border-color: rgba(255, 255, 255, 0.7) !important;
 }
 
 html.light-mode .custom-navbar-toggler .navbar-toggler-icon {
-    filter: invert(42%) sepia(85%) saturate(700%) hue-rotate(130deg);
+    filter: invert(1);
 }
 
 .hero-content {
@@ -274,11 +274,12 @@ html.light-mode .cards-sidebar {
 }
 
 html.light-mode .action-button {
-    background-color: #0D9488;
+    background-color: #0085AA;
 }
 
 html.light-mode .button_hover:hover {
-    background-color: #0F766E;
+    background-color: #007191
+;
 }
 
 html.light-mode .hero-text.text {
@@ -290,17 +291,19 @@ html.light-mode .hero-subtitle {
 }
 
 html.light-mode .btn-cta-primary {
-    background: linear-gradient(135deg, #0D9488, #0F766E);
+    background: linear-gradient(135deg, #0085AA, #007191
+);
     box-shadow: 0 4px 24px rgba(13, 148, 136, 0.25);
 }
 
 html.light-mode .btn-cta-primary:hover {
-    background: linear-gradient(135deg, #0F766E, #115E59);
+    background: linear-gradient(135deg, #007191
+, #007191);
     box-shadow: 0 6px 30px rgba(13, 148, 136, 0.35);
 }
 
 html.light-mode .hover-effect:hover {
-    color: #0D9488;
+    color: #0085AA;
 }
 
 html.light-mode .auth-bg {
@@ -313,11 +316,12 @@ html.light-mode .auth-card {
 }
 
 html.light-mode .link-info {
-    color: #0D9488 !important;
+    color: #0085AA !important;
 }
 
 html.light-mode .link-info:hover {
-    color: #0F766E !important;
+    color: #007191
+ !important;
 }
 
 /* Light mode — Bootstrap form overrides */
@@ -331,7 +335,7 @@ html.light-mode .form-select {
 
 html.light-mode .form-control:focus,
 html.light-mode .form-select:focus {
-    border-color: #0D9488;
+    border-color: #0085AA;
     box-shadow: 0 0 0 0.2rem rgba(13, 148, 136, 0.15);
     background-color: #FFFFFF;
 }
@@ -367,12 +371,13 @@ html.light-mode .nav-tabs .nav-link.active {
     background-color: #FFFFFF;
     border-color: rgba(13, 148, 136, 0.2);
     border-bottom-color: #FFFFFF;
-    color: #0D9488;
+    color: #0085AA;
 }
 
 html.light-mode .nav-tabs .nav-link:hover:not(.active) {
     border-color: rgba(13, 148, 136, 0.1);
-    color: #0F766E;
+    color: #007191
+;
 }
 
 /* Light mode — code blocks in ReviewPanel keep dark bg */
@@ -384,7 +389,7 @@ html.light-mode pre[style] {
 /* Light mode — badges */
 
 html.light-mode .badge.bg-success {
-    background-color: #0D9488 !important;
+    background-color: #0085AA !important;
 }
 
 html.light-mode .badge.bg-secondary {
@@ -402,17 +407,17 @@ html.light-mode .btn-outline-danger:hover {
 }
 
 html.light-mode .btn-outline-info {
-    color: #0D9488;
-    border-color: #0D9488;
+    color: #0085AA;
+    border-color: #0085AA;
 }
 
 html.light-mode .btn-outline-info:hover {
-    background-color: #0D9488;
+    background-color: #0085AA;
     color: #fff;
 }
 
 html.light-mode .spinner-border {
-    color: #0D9488;
+    color: #0085AA;
 }
 
 /* ===== Navbar Theme Toggle ===== */
@@ -517,7 +522,7 @@ html.light-mode .feature-card:hover {
 
 html.light-mode .feature-icon {
     background: rgba(13, 148, 136, 0.1);
-    color: #0D9488;
+    color: #0085AA;
 }
 
 .feature-card-title {
@@ -598,7 +603,7 @@ html.light-mode .code-preview {
 }
 
 html.light-mode .code-scan-line {
-    background: linear-gradient(90deg, transparent, #0D9488, #22D3EE, transparent);
+    background: linear-gradient(90deg, transparent, #0085AA, #22D3EE, transparent);
 }
 
 /* ===== Review Result ===== */
@@ -751,8 +756,9 @@ html.light-mode .dash-stat-card:hover {
 .dash-stat-icon-cyan { background: rgba(34, 211, 238, 0.12); color: #22D3EE; }
 .dash-stat-icon-amber { background: rgba(245, 158, 11, 0.12); color: #F59E0B; }
 
-html.light-mode .dash-stat-icon-purple { background: rgba(13, 148, 136, 0.1); color: #0D9488; }
-html.light-mode .dash-stat-icon-cyan { background: rgba(13, 148, 136, 0.08); color: #0F766E; }
+html.light-mode .dash-stat-icon-purple { background: rgba(13, 148, 136, 0.1); color: #0085AA; }
+html.light-mode .dash-stat-icon-cyan { background: rgba(13, 148, 136, 0.08); color: #007191
+; }
 html.light-mode .dash-stat-icon-amber { background: rgba(217, 157, 0, 0.1); color: #B47D00; }
 
 .dash-stat-label {
@@ -893,15 +899,15 @@ html.light-mode .alert-warning {
 /* Dashboard "View All Snippets" outline-light btn — invisible on white in light mode */
 html.light-mode .btn-outline-light,
 html.light-mode .dash-outline-btn {
-    color: #0D9488;
-    border-color: #0D9488;
+    color: #0085AA;
+    border-color: #0085AA;
     background-color: transparent;
 }
 
 html.light-mode .btn-outline-light:hover,
 html.light-mode .dash-outline-btn:hover {
-    background-color: #0D9488;
-    border-color: #0D9488;
+    background-color: #0085AA;
+    border-color: #0085AA;
     color: #FFFFFF;
 }
 
@@ -933,14 +939,14 @@ html.light-mode footer.action-button small {
 
 /* Theme toggle in light mode — green border and icon (matching hero) */
 html.light-mode .theme-toggle-nav {
-    border-color: rgba(13, 148, 136, 0.4);
-    color: #0D9488;
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #FFFFFF;
 }
 
 html.light-mode .theme-toggle-nav:hover {
-    border-color: #0D9488;
-    background: rgba(13, 148, 136, 0.12);
-    color: #0F766E;
+    border-color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
 }
 
 /* Code structure graph node labels — adapt for light mode */
@@ -1342,7 +1348,7 @@ html.light-mode textarea#code:focus,
 html.light-mode .code-editor-textarea:focus {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
-    border-color: #0D9488 !important;
+    border-color: #0085AA !important;
     box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2) !important;
 }
 
@@ -1423,7 +1429,7 @@ html.light-mode .vscode-window {
 }
 
 html.light-mode .vscode-tab {
-    border-top-color: #0D9488;
+    border-top-color: #0085AA;
 }
 
 .vscode-code-body {
@@ -1454,7 +1460,6 @@ html.light-mode .vscode-tab {
     white-space: pre;
 }
 
-/* ===== Interactive Dashboard Enhancements ===== */
 
 @keyframes dash-rotate {
     from { transform: rotate(0deg); }
@@ -1476,7 +1481,7 @@ html.light-mode .vscode-tab {
 }
 
 html.light-mode .dash-stat-interactive.dash-stat-active {
-    border-color: #0D9488;
+    border-color: #0085AA;
     box-shadow: 0 6px 24px rgba(13, 148, 136, 0.16);
 }
 
@@ -1537,13 +1542,13 @@ html.light-mode .dash-filter-pill {
 }
 
 html.light-mode .dash-filter-pill:hover {
-    color: #0D9488;
+    color: #0085AA;
     border-color: rgba(13, 148, 136, 0.4);
 }
 
 html.light-mode .dash-filter-pill.active {
-    background-color: #0D9488;
-    border-color: #0D9488;
+    background-color: #0085AA;
+    border-color: #0085AA;
     color: #FFFFFF;
 }
 
@@ -1589,7 +1594,8 @@ html.light-mode .dash-snippet-title {
 
 html.light-mode .dash-lang-pill {
     background-color: rgba(13, 148, 136, 0.12);
-    color: #0F766E;
+    color: #007191
+;
 }
 
 .dash-lang-bar-btn {
@@ -1617,7 +1623,7 @@ html.light-mode .dash-lang-bar-btn {
 
 html.light-mode .dash-lang-bar-btn:hover,
 html.light-mode .dash-lang-bar-btn.active {
-    border-color: #0D9488;
+    border-color: #0085AA;
     background: rgba(13, 148, 136, 0.08);
 }
 
@@ -1640,4 +1646,567 @@ html.light-mode .dash-mini-metric {
 @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(-8px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+/*Style updates: light mode */
+
+html.light-mode .btn-cta-primary {
+    background: #0085AA;
+    box-shadow: 0 4px 20px rgba(0, 139, 143, 0.25);
+}
+
+html.light-mode .btn-cta-primary:hover {
+    background: #00767A;
+    box-shadow: 0 6px 24px rgba(0, 139, 143, 0.35);
+}
+
+html.light-mode .robot {
+    filter: hue-rotate(-77deg);
+}
+
+html.light-mode .feature-icon {
+    background: rgba(0, 139, 143, 0.1);
+    color: #0085AA;
+}
+
+html.light-mode .feature-card:hover {
+    border-color: rgba(0, 139, 143, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 139, 143, 0.1);
+}
+
+html.light-mode .code-preview {
+    border-color: rgba(0, 139, 143, 0.15);
+}
+
+html.light-mode .code-scan-line {
+    background: linear-gradient(90deg, transparent, #0085AA, #22D3EE, transparent);
+}
+
+html.light-mode footer.action-button {
+    background-color: #0085AA;
+}
+
+:root {
+    --btn-radius: 4px;
+}
+
+html .btn,
+html .btn-cta-primary,
+html button.rounded-pill,
+html a.rounded-pill,
+html .dash-filter-pill,
+html .dash-lang-bar-btn,
+html .theme-toggle-nav,
+html .custom-navbar-toggler {
+    border-radius: var(--btn-radius) !important;
+}
+html .feature-card,
+html .feature-icon,
+html .code-preview,
+html .review-result,
+html .review-badge,
+html .nav-item-colored {
+    border-radius: var(--btn-radius, 4px);
+}
+/* ===== Style updates: flatter main page (no gradients, glows or cyan) ===== */
+
+.btn-cta-primary {
+    background: #8B5CF6;
+    box-shadow: none;
+}
+
+.btn-cta-primary:hover {
+    background: #7C3AED;
+    box-shadow: none;
+    transform: none;
+}
+
+html.light-mode .btn-cta-primary {
+    background: #0085AA;
+    box-shadow: none;
+}
+
+html.light-mode .btn-cta-primary:hover {
+    background: #00767A;
+    box-shadow: none;
+}
+
+.code-scan-line {
+    background: #8B5CF6;
+}
+
+html.light-mode .code-scan-line {
+    background: #0085AA;
+}
+
+.feature-card:hover,
+html.light-mode .feature-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.feature-card-main {
+    padding: 40px 36px;
+}
+
+.feature-card-main .feature-card-title {
+    font-size: 1.6rem;
+}
+
+.feature-card-main .feature-card-desc {
+    font-size: 1.05rem;
+}
+
+.feature-index {
+    display: block;
+    margin-bottom: 14px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: #9CA3AF;
+}
+
+html.light-mode .feature-index {
+    color: #64698B;
+}
+
+@media (max-width: 576px) {
+    .feature-card-main {
+        padding: 22px 18px;
+    }
+
+    .feature-card-main .feature-card-title {
+        font-size: 1.2rem;
+    }
+}
+
+/* dashboard Style updates */
+
+.dash-stat-icon-purple,
+.dash-stat-icon-cyan,
+.dash-stat-icon-amber {
+    background: rgba(139, 92, 246, 0.12);
+    color: #A78BFA;
+}
+
+html.light-mode .dash-stat-icon-purple,
+html.light-mode .dash-stat-icon-cyan,
+html.light-mode .dash-stat-icon-amber {
+    background: rgba(0, 139, 143, 0.1);
+    color: #0085AA;
+}
+
+.dash-stat-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+html.light-mode .dash-stat-card:hover {
+    box-shadow: none;
+    border-color: rgba(0, 139, 143, 0.3);
+}
+
+.dash-stat-interactive.dash-stat-active,
+html.light-mode .dash-stat-interactive.dash-stat-active {
+    box-shadow: none;
+}
+
+.dash-snippet-row:hover {
+    transform: none;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+html.light-mode .dash-snippet-row:hover {
+    background-color: rgba(0, 139, 143, 0.04);
+    border-color: rgba(0, 139, 143, 0.3);
+}
+
+.dash-stat-card,
+.dash-section-card,
+.dash-stat-icon,
+.dash-snippet-row,
+.dash-mini-metric,
+.dash-lang-bar-btn {
+    border-radius: var(--btn-radius, 4px);
+}
+
+.dash-progress-track,
+.dash-progress-fill {
+    border-radius: 2px;
+}
+
+.dash-progress-fill {
+    background-color: #8B5CF6;
+}
+
+html.light-mode .dash-progress-fill {
+    background-color: #0085AA;
+}
+
+
+html:not(.light-mode) {
+    --dark-page: #0F1115;
+    --dark-card: #181B21;
+    --dark-code: #0A0C10;
+    --dark-border: #2A2E36;
+    --dark-text: #E8EAED;
+    --dark-muted: #9AA0A9;
+    --dark-accent: #0085AA;
+    --dark-link: #4DB3D1;
+    --bs-body-bg: var(--dark-page);
+    --bs-body-color: var(--dark-text);
+    --bs-border-color: var(--dark-border);
+}
+
+html:not(.light-mode) .custom-bg {
+    background-color: var(--dark-page);
+    color: var(--dark-text);
+}
+
+html:not(.light-mode) .cards-sidebar {
+    background-color: var(--dark-card);
+    border: 1px solid var(--dark-border);
+}
+
+html:not(.light-mode) .app-navbar {
+    background-color: var(--dark-accent) !important;
+    border-bottom: 1px solid var(--dark-border);
+}
+
+html:not(.light-mode) .navbar-brand-styled {
+    color: #FFFFFF !important;
+}
+
+html:not(.light-mode) .navbar-brand-styled:hover {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html:not(.light-mode) .navbar-nav .nav-item-colored,
+html:not(.light-mode) .navbar-nav .nav-link.nav-item-colored {
+    color: #FFFFFF !important;
+}
+
+html:not(.light-mode) .navbar-nav .nav-item-colored:hover {
+    color: #FFFFFF !important;
+    background-color: rgba(0, 0, 0, 0.12);
+}
+
+html:not(.light-mode) .navbar-nav .nav-item-colored.active {
+    color: #FFFFFF !important;
+    background-color: #007191 !important;
+    box-shadow: none;
+}
+
+html:not(.light-mode) .custom-navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+html:not(.light-mode) .custom-navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+html:not(.light-mode) .custom-navbar-toggler .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+html:not(.light-mode) .theme-toggle-nav {
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #FFFFFF;
+}
+
+html:not(.light-mode) .theme-toggle-nav:hover {
+    border-color: #FFFFFF;
+    background: rgba(0, 0, 0, 0.12);
+    color: #FFFFFF;
+}
+
+html:not(.light-mode) .action-button {
+    background-color: var(--dark-accent);
+}
+
+html:not(.light-mode) .button_hover:hover {
+    background-color: #007191;
+}
+
+html:not(.light-mode) .btn-primary {
+    background-color: var(--dark-accent);
+    border-color: var(--dark-accent);
+}
+
+html:not(.light-mode) .btn-primary:hover {
+    background-color: #007191;
+    border-color: #007191;
+}
+
+html:not(.light-mode) .btn-cta-primary {
+    background: var(--dark-accent);
+    box-shadow: none;
+}
+
+html:not(.light-mode) .btn-cta-primary:hover {
+    background: #007191;
+    box-shadow: none;
+}
+
+html:not(.light-mode) .feature-card,
+html:not(.light-mode) .dash-stat-card,
+html:not(.light-mode) .dash-section-card,
+html:not(.light-mode) .review-result {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+}
+
+html:not(.light-mode) .feature-card:hover,
+html:not(.light-mode) .dash-stat-card:hover {
+    border-color: var(--dark-border);
+}
+
+html:not(.light-mode) .code-preview {
+    background: var(--dark-code);
+    border-color: var(--dark-border);
+    box-shadow: none;
+}
+
+html:not(.light-mode) .code-snippet-block {
+    background-color: var(--dark-code) !important;
+    border-color: var(--dark-border);
+}
+
+html:not(.light-mode) textarea#code,
+html:not(.light-mode) .code-editor-textarea {
+    background-color: var(--dark-code) !important;
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html:not(.light-mode) textarea#code:focus,
+html:not(.light-mode) .code-editor-textarea:focus {
+    background-color: var(--dark-code) !important;
+    border-color: var(--dark-link) !important;
+    box-shadow: none !important;
+}
+
+html:not(.light-mode) .code-scan-line {
+    background: var(--dark-link);
+}
+
+html:not(.light-mode) .vscode-tab {
+    border-top-color: var(--dark-accent);
+}
+
+html:not(.light-mode) .code-keyword {
+    color: var(--dark-link);
+}
+
+html:not(.light-mode) .vscode-window {
+    background-color: var(--dark-code) !important;
+    border-color: var(--dark-border) !important;
+    box-shadow: none;
+}
+
+html:not(.light-mode) .vscode-header {
+    background-color: var(--dark-card) !important;
+    border-bottom-color: var(--dark-border);
+}
+
+html:not(.light-mode) .vscode-code-body {
+    background-color: var(--dark-code) !important;
+}
+
+html:not(.light-mode) .text,
+html:not(.light-mode) .section-title,
+html:not(.light-mode) .feature-card-title,
+html:not(.light-mode) .dash-stat-value,
+html:not(.light-mode) .dash-section-title,
+html:not(.light-mode) .dash-page-title,
+html:not(.light-mode) .dash-snippet-title,
+html:not(.light-mode) .review-item-text,
+html:not(.light-mode) .code-plain {
+    color: var(--dark-text);
+}
+
+html:not(.light-mode) .form-control,
+html:not(.light-mode) .form-select {
+    background-color: var(--dark-card);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html:not(.light-mode) .form-control:focus,
+html:not(.light-mode) .form-select:focus {
+    border-color: var(--dark-link);
+    box-shadow: none;
+    background-color: var(--dark-card);
+}
+
+html:not(.light-mode) .form-control::placeholder {
+    color: var(--dark-muted);
+}
+
+html:not(.light-mode) .hero-subtitle,
+html:not(.light-mode) .section-desc,
+html:not(.light-mode) .feature-card-desc,
+html:not(.light-mode) .cta-desc,
+html:not(.light-mode) .dash-stat-label,
+html:not(.light-mode) .dash-welcome,
+html:not(.light-mode) .dash-stat-hint,
+html:not(.light-mode) .feature-index,
+html:not(.light-mode) .dash-empty-text,
+html:not(.light-mode) .dash-filter-pill {
+    color: var(--dark-muted);
+}
+
+html:not(.light-mode) .dash-filter-pill:hover {
+    color: #FFFFFF;
+    border-color: var(--dark-border);
+}
+
+html:not(.light-mode) .dash-filter-pill.active {
+    background-color: var(--dark-accent);
+    border-color: var(--dark-accent);
+    color: #FFFFFF;
+}
+
+html:not(.light-mode) .link-info {
+    color: var(--dark-link) !important;
+}
+
+html:not(.light-mode) .link-info:hover {
+    color: #7CCBE2 !important;
+}
+
+html:not(.light-mode) .hover-effect:hover {
+    color: var(--dark-link);
+}
+
+html:not(.light-mode) .btn-outline-info {
+    color: var(--dark-link);
+    border-color: var(--dark-link);
+}
+
+html:not(.light-mode) .btn-outline-info:hover {
+    background-color: var(--dark-accent);
+    border-color: var(--dark-accent);
+    color: #FFFFFF;
+}
+
+html:not(.light-mode) .spinner-border {
+    color: var(--dark-link);
+}
+
+html:not(.light-mode) .badge.bg-success {
+    background-color: var(--dark-accent) !important;
+}
+
+html:not(.light-mode) .feature-icon,
+html:not(.light-mode) .dash-stat-icon-purple,
+html:not(.light-mode) .dash-stat-icon-cyan,
+html:not(.light-mode) .dash-stat-icon-amber {
+    background: rgba(77, 179, 209, 0.12);
+    color: var(--dark-link);
+}
+
+html:not(.light-mode) .dash-stat-interactive.dash-stat-active {
+    border-color: var(--dark-link);
+}
+
+html:not(.light-mode) .dash-progress-fill {
+    background-color: var(--dark-accent);
+}
+
+html:not(.light-mode) .dash-snippet-row:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: var(--dark-border);
+}
+
+html:not(.light-mode) .dash-lang-bar-btn:hover,
+html:not(.light-mode) .dash-lang-bar-btn.active {
+    border-color: var(--dark-link);
+    background: rgba(77, 179, 209, 0.08);
+}
+
+html:not(.light-mode) .dash-lang-pill {
+    background-color: rgba(77, 179, 209, 0.12);
+    color: var(--dark-link);
+}
+
+html:not(.light-mode) .dash-snippet-row,
+html:not(.light-mode) .dash-mini-metric,
+html:not(.light-mode) .dash-lang-bar-btn {
+    border-color: var(--dark-border);
+}
+
+html:not(.light-mode) .dash-snippet-row,
+html:not(.light-mode) .dash-mini-metric,
+html:not(.light-mode) .dash-lang-bar-btn {
+    background-color: var(--dark-card);
+}
+
+html:not(.light-mode) .auth-card {
+    background-color: var(--dark-card);
+    border-color: var(--dark-border);
+    box-shadow: none;
+}
+
+html:not(.light-mode) .auth-bg {
+    background-image: none;
+}
+
+html:not(.light-mode) .nav-tabs {
+    border-bottom-color: var(--dark-border);
+}
+
+html:not(.light-mode) .nav-tabs .nav-link {
+    color: var(--dark-muted);
+}
+
+html:not(.light-mode) .nav-tabs .nav-link.active {
+    background-color: var(--dark-card);
+    border-color: var(--dark-border);
+    border-bottom-color: var(--dark-card);
+    color: var(--dark-text);
+}
+
+html:not(.light-mode) .nav-tabs .nav-link:hover:not(.active) {
+    border-color: var(--dark-border);
+    color: var(--dark-link);
+}
+
+:root {
+    --node-function: #4DB3D1;
+    --node-class: #0085AA;
+    --node-variable: #E8EAED;
+}
+
+html.light-mode {
+    --node-function: #0085AA;
+    --node-class: #5BA8C0;
+    --node-variable: #A3C6D4;
+}
+
+/* ===== Style updates: darker navbar in dark mode ===== */
+
+html:not(.light-mode) {
+    --dark-navbar: #004C61;
+}
+
+html:not(.light-mode) .app-navbar {
+    background-color: var(--dark-navbar) !important;
+}
+
+html:not(.light-mode) .navbar-nav .nav-item-colored:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+html:not(.light-mode) .navbar-nav .nav-item-colored.active {
+    background-color: var(--dark-accent) !important;
+}
+
+html:not(.light-mode) .theme-toggle-nav:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+html:not(.light-mode) footer.action-button {
+    background-color: var(--dark-navbar);
 }

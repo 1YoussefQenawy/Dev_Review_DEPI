@@ -43,9 +43,9 @@ const codeLines = [
 ]
 
 const reviewItems = [
-    { badge: 'warning', label: 'Warning', text: 'Missing async keyword on fetchUser — await will cause a syntax error.' },
-    { badge: 'error', label: 'Error', text: 'No error handling for failed network requests. Wrap in try/catch.' },
-    { badge: 'tip', label: 'Tip', text: 'Consider validating the id parameter before making the API call.' },
+    { badge: 'warning', label: 'Warning', text: "Line 1: fetchUser uses await but isn't declared async, so this is a syntax error." },
+    { badge: 'error', label: 'Error', text: 'Line 2: a failed request is never handled. Wrap the call in try/catch and check res.ok.' },
+    { badge: 'tip', label: 'Tip', text: 'Line 2: validate id before it goes into the URL.' },
 ]
 
 export default function Main_page() {
@@ -56,51 +56,34 @@ export default function Main_page() {
         if (prefersReduced) return
 
         const ctx = gsap.context(() => {
-            // Hero entrance
-            gsap.from('.gsap-hero-text', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' })
-            gsap.from('.gsap-hero-sub', { y: 30, opacity: 0, duration: 0.7, delay: 0.2, ease: 'power3.out' })
-            gsap.from('.gsap-hero-cta', { y: 20, opacity: 0, duration: 0.6, delay: 0.4, ease: 'power3.out' })
-            gsap.from('.gsap-robot', { scale: 0.85, opacity: 0, duration: 1, delay: 0.3, ease: 'elastic.out(1, 0.75)' })
+            gsap.from('.gsap-hero-text', { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out' })
+            gsap.from('.gsap-hero-sub', { y: 20, opacity: 0, duration: 0.6, delay: 0.15, ease: 'power3.out' })
+            gsap.from('.gsap-hero-cta', { y: 16, opacity: 0, duration: 0.5, delay: 0.3, ease: 'power3.out' })
+            gsap.from('.gsap-robot', { scale: 0.92, opacity: 0, duration: 0.8, delay: 0.2, ease: 'power3.out' })
 
-            // Features — timeline: title → desc → cards cascade → border pulse sweep
-            const featureTl = gsap.timeline({
-                scrollTrigger: { trigger: '.features-section', start: 'top 80%', toggleActions: 'play none none none' },
-            })
-            featureTl
-                .from('.features-section .section-title', { y: 30, opacity: 0, duration: 0.6, ease: 'power3.out' })
-                .from('.features-section .section-desc', { y: 20, opacity: 0, duration: 0.5, ease: 'power3.out' }, '-=0.3')
-                .from('.feature-card', {
-                    y: 60, opacity: 0, scale: 0.92, duration: 0.7, stagger: 0.14, ease: 'back.out(1.4)',
-                }, '-=0.15')
-                .to('.feature-card', {
-                    borderColor: 'rgba(139, 92, 246, 0.5)', duration: 0.3, stagger: 0.1, ease: 'power1.in',
+            gsap.utils.toArray<HTMLElement>('.reveal', mainRef.current ?? undefined).forEach((el) => {
+                gsap.from(el, {
+                    y: 16,
+                    opacity: 0,
+                    duration: 0.5,
+                    ease: 'power2.out',
+                    scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
                 })
-                .to('.feature-card', {
-                    borderColor: 'rgba(139, 92, 246, 0.15)', duration: 0.5, stagger: 0.1, ease: 'power1.out',
-                }, '-=0.3')
+            })
 
-            // Code reveal — lines appear one by one
             gsap.from('.code-line', {
                 scrollTrigger: { trigger: '.code-preview', start: 'top 80%', toggleActions: 'play none none none' },
                 x: -30, opacity: 0, duration: 0.4, stagger: 0.15, ease: 'power2.out',
             })
 
-            // Scan line sweep
             gsap.to('.code-scan-line', {
                 scrollTrigger: { trigger: '.code-preview', start: 'top 75%', toggleActions: 'play none none none' },
                 top: '100%', opacity: 1, duration: 1.2, delay: 1, ease: 'power1.inOut',
             })
 
-            // Review results appear after scan
             gsap.from('.review-item', {
                 scrollTrigger: { trigger: '.review-result', start: 'top 85%', toggleActions: 'play none none none' },
-                x: 30, opacity: 0, duration: 0.5, stagger: 0.18, ease: 'power2.out',
-            })
-
-            // CTA section
-            gsap.from('.cta-heading', {
-                scrollTrigger: { trigger: '.cta-section', start: 'top 85%', toggleActions: 'play none none none' },
-                y: 30, opacity: 0, duration: 0.7, ease: 'power3.out',
+                y: 12, opacity: 0, duration: 0.4, stagger: 0.12, ease: 'power2.out',
             })
         }, mainRef)
 
@@ -109,14 +92,13 @@ export default function Main_page() {
 
     return (
         <div ref={mainRef}>
-            {/* ── Hero Section ── */}
             <div className="custom-bg min-vh-100 d-flex align-items-center">
                 <div className="container">
                     <div className="row align-items-center">
                         <div className="col-lg-6 hero-content">
-                            <h1 className="hero-text text gsap-hero-text">Elevate Your Code Quality with Instant AI Reviews</h1>
-                            <p className="hero-subtitle gsap-hero-sub">Get intelligent, real-time feedback on your code. Catch bugs, improve performance, and follow best practices.</p>
-                            <NavLink to="/register" className="btn-cta-primary gsap-hero-cta">Get Started for Free</NavLink>
+                            <h1 className="hero-text text gsap-hero-text">Get a code review before you open the pull request</h1>
+                            <p className="hero-subtitle gsap-hero-sub">Upload a JavaScript or TypeScript snippet and DevReview AI points out style problems and bugs, suggests refactors, and drafts the documentation and unit test stubs.</p>
+                            <NavLink to="/register" className="btn-cta-primary gsap-hero-cta">Create an account</NavLink>
                         </div>
                         <div className="col-lg-6 d-flex justify-content-center">
                             <div className="robot-container gsap-robot">
@@ -127,18 +109,16 @@ export default function Main_page() {
                 </div>
             </div>
 
-            {/* ── Features Section ── */}
             <div className="custom-bg main-section features-section">
                 <div className="container">
-                    <div className="text-center mb-5">
-                        <h2 className="section-title">Why DevReview AI?</h2>
-                        <p className="section-desc mx-auto">Powerful AI-driven code analysis that helps you ship better software, faster.</p>
+                    <div className="text-center mb-5 reveal">
+                        <h2 className="section-title">What a review gives you</h2>
+                        <p className="section-desc mx-auto">Upload a JavaScript or TypeScript file and read the review right next to your code.</p>
                     </div>
-                    <div className="row g-4">
+                    <div className="row g-4 reveal">
                         {features.map((f, i) => (
                             <div className="col-md-6 col-lg-3" key={i}>
                                 <div className="feature-card h-100">
-                                    <span className="feature-icon">{f.icon}</span>
                                     <h3 className="feature-card-title">{f.title}</h3>
                                     <p className="feature-card-desc">{f.desc}</p>
                                 </div>
@@ -148,12 +128,11 @@ export default function Main_page() {
                 </div>
             </div>
 
-            {/* ── Code → Review Section ── */}
             <div className="custom-bg main-section">
                 <div className="container">
-                    <div className="text-center mb-5">
-                        <h2 className="section-title">See It In Action</h2>
-                        <p className="section-desc mx-auto">Watch your code get scanned and reviewed in real time.</p>
+                    <div className="text-center mb-5 reveal">
+                        <h2 className="section-title">A review, line by line</h2>
+                        <p className="section-desc mx-auto">A small example of what comes back for a short function.</p>
                     </div>
                     <div className="row g-4 align-items-start">
                         <div className="col-lg-6">
@@ -182,12 +161,11 @@ export default function Main_page() {
                 </div>
             </div>
 
-            {/* ── CTA Section ── */}
             <div className="custom-bg cta-section">
-                <div className="container">
-                    <h2 className="cta-heading">Ready to Improve Your Code?</h2>
-                    <p className="cta-desc">Join developers who ship cleaner, safer code with AI-powered reviews.</p>
-                    <NavLink to="/register" className="btn-cta-primary">Start Free Review</NavLink>
+                <div className="container reveal">
+                    <h2 className="cta-heading">Try it on a file you already have</h2>
+                    <p className="cta-desc">Create an account, upload a snippet, and read the review.</p>
+                    <NavLink to="/register" className="btn-cta-primary">Create an account</NavLink>
                 </div>
             </div>
         </div>

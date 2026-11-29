@@ -10,9 +10,9 @@ const H = 420;
 const R = 22;
 
 const COLORS: Record<CodeNode["type"], string> = {
-  function: "#8B5CF6",
-  class: "#22D3EE",
-  variable: "#F59E0B",
+  function: "var(--node-function)",
+  class: "var(--node-class)",
+  variable: "var(--node-variable)",
 };
 
 export default function CodeStructureGraph({ nodes, edges }: Props) {

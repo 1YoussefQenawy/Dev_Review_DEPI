@@ -11,7 +11,7 @@ const SEVERITY_BADGE: Record<StyleIssue["severity"], string> = {
 };
 
 const PRE_STYLE = {
-  backgroundColor: "#111318",
+  backgroundColor: "#0F0E2B",
   overflowX: "auto" as const,
   whiteSpace: "pre-wrap" as const,
 };
@@ -140,3 +140,4 @@ export default function ReviewPanel({ review }: { review: Review }) {
     </div>
   );
 }
+
