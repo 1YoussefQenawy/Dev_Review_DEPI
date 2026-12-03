@@ -5,15 +5,9 @@ import type { Review, StyleIssue } from "../../types";
 type TabKey = "style" | "refactor" | "docs" | "tests" | "structure";
 
 const SEVERITY_BADGE: Record<StyleIssue["severity"], string> = {
-  info: "bg-info text-dark",
-  warning: "bg-warning text-dark",
-  error: "bg-danger",
-};
-
-const PRE_STYLE = {
-  backgroundColor: "#0F0E2B",
-  overflowX: "auto" as const,
-  whiteSpace: "pre-wrap" as const,
+  info: "status-info",
+  warning: "status-pending",
+  error: "status-failed",
 };
 
 function CopyButton({ text }: { text: string }) {
@@ -30,7 +24,7 @@ function CopyButton({ text }: { text: string }) {
   };
 
   return (
-    <button type="button" className="btn btn-sm btn-outline-info" onClick={handleCopy}>
+    <button type="button" className="btn-surface-outline" onClick={handleCopy}>
       {copied ? "Copied" : "Copy"}
     </button>
   );
@@ -48,35 +42,41 @@ export default function ReviewPanel({ review }: { review: Review }) {
   ];
 
   return (
-    <div className="cards-sidebar p-3 rounded-3 shadow-sm">
-      <ul className="nav nav-tabs mb-3">
+    <div className="review-panel">
+      <div className="review-tabs" role="tablist">
         {tabs.map((t) => (
-          <li className="nav-item" key={t.key}>
-            <button
-              type="button"
-              className={`nav-link ${tab === t.key ? "active" : ""}`}
-              onClick={() => setTab(t.key)}
-            >
-              {t.label}
-            </button>
-          </li>
+          <button
+            key={t.key}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.key}
+            className={`review-tab-btn ${tab === t.key ? "active" : ""}`}
+            onClick={() => setTab(t.key)}
+          >
+            {t.label}
+          </button>
         ))}
-      </ul>
+      </div>
 
-      <div className="review-tab" key={tab}>
+      <div className="review-tab-content" key={tab}>
         {tab === "style" &&
           (review.styleIssues.length === 0 ? (
-            <p className="mb-0">No style issues found. Nice work!</p>
+            <p className="text-muted-token mb-0">No style issues found. Nice work!</p>
           ) : (
-            <ul className="list-unstyled mb-0">
+            <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
               {review.styleIssues.map((issue, i) => (
-                <li className="mb-3" key={i}>
-                  <span className={`badge ${SEVERITY_BADGE[issue.severity]} me-2`}>
-                    {issue.severity}
-                  </span>
-                  <strong>Line {issue.line}:</strong> {issue.message}
+                <li className="review-issue-item" key={i}>
+                  <div className="d-flex align-items-baseline flex-wrap gap-2">
+                    <span className={`status-badge ${SEVERITY_BADGE[issue.severity]}`}>
+                      {issue.severity}
+                    </span>
+                    <span className="font-monospace small text-subtle-token">
+                      Line {issue.line}
+                    </span>
+                    <span className="small">{issue.message}</span>
+                  </div>
                   {issue.suggestion && (
-                    <pre className="p-2 rounded-3 text-white mt-2 mb-0" style={PRE_STYLE}>
+                    <pre className="review-code-block mt-2">
                       {issue.suggestion}
                     </pre>
                   )}
@@ -87,28 +87,30 @@ export default function ReviewPanel({ review }: { review: Review }) {
 
         {tab === "refactor" &&
           (review.refactoringSuggestions.length === 0 ? (
-            <p className="mb-0">No refactoring suggestions.</p>
+            <p className="text-muted-token mb-0">No refactoring suggestions.</p>
           ) : (
-            review.refactoringSuggestions.map((r, i) => (
-              <div className="mb-4" key={i}>
-                <h3 className="h6 fw-bold">{r.title}</h3>
-                <p>{r.description}</p>
-                <div className="row g-3">
-                  <div className="col-md-6">
-                    <small className="text-secondary">Before</small>
-                    <pre className="p-3 rounded-3 text-white mb-0" style={PRE_STYLE}>
-                      {r.before}
-                    </pre>
-                  </div>
-                  <div className="col-md-6">
-                    <small className="text-secondary">After</small>
-                    <pre className="p-3 rounded-3 text-white mb-0" style={PRE_STYLE}>
-                      {r.after}
-                    </pre>
+            <div className="d-flex flex-column gap-3">
+              {review.refactoringSuggestions.map((r, i) => (
+                <div className="review-refactor-card" key={i}>
+                  <h3 className="h6 fw-semibold mb-1">{r.title}</h3>
+                  <p className="text-muted-token small mb-3">{r.description}</p>
+                  <div className="row g-3">
+                    <div className="col-md-6">
+                      <span className="review-code-label">Before</span>
+                      <pre className="review-code-block">
+                        {r.before}
+                      </pre>
+                    </div>
+                    <div className="col-md-6">
+                      <span className="review-code-label">After</span>
+                      <pre className="review-code-block">
+                        {r.after}
+                      </pre>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))
+              ))}
+            </div>
           ))}
 
         {tab === "docs" && (
@@ -116,7 +118,7 @@ export default function ReviewPanel({ review }: { review: Review }) {
             <div className="d-flex justify-content-end mb-2">
               <CopyButton text={review.documentation} />
             </div>
-            <pre className="p-3 rounded-3 text-white mb-0" style={PRE_STYLE}>
+            <pre className="review-code-block">
               {review.documentation}
             </pre>
           </div>
@@ -127,7 +129,7 @@ export default function ReviewPanel({ review }: { review: Review }) {
             <div className="d-flex justify-content-end mb-2">
               <CopyButton text={review.unitTests} />
             </div>
-            <pre className="p-3 rounded-3 text-white mb-0" style={PRE_STYLE}>
+            <pre className="review-code-block">
               {review.unitTests}
             </pre>
           </div>
@@ -140,4 +142,3 @@ export default function ReviewPanel({ review }: { review: Review }) {
     </div>
   );
 }
-

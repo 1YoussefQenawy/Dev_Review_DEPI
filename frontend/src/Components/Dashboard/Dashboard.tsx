@@ -1,31 +1,30 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import gsap from "gsap";
 import { useAuth } from "../../context/auth-context";
 import { snippetsApi } from "../../services/snippetsApi";
 import { ApiError } from "../../services/api";
 import type { Snippet, SnippetLanguage, SnippetStatus } from "../../types";
 
 const CodeIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
   </svg>
 );
 const SearchIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
   </svg>
 );
 const TrendIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
   </svg>
 );
 
 const STATUS_BADGE: Record<SnippetStatus, string> = {
-  analyzed: "bg-success",
-  pending: "bg-warning text-dark",
-  failed: "bg-danger",
+  analyzed: "status-analyzed",
+  pending: "status-pending",
+  failed: "status-failed",
 };
 
 type SortOrder = "newest" | "score-desc" | "score-asc";
@@ -33,7 +32,6 @@ type SortOrder = "newest" | "score-desc" | "score-asc";
 export default function Dashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const dashRef = useRef<HTMLDivElement>(null);
 
   const [snippets, setSnippets] = useState<Snippet[]>([]);
   const [loading, setLoading] = useState(true);
@@ -79,37 +77,6 @@ export default function Dashboard() {
     }, 4000);
     return () => clearInterval(timer);
   }, [hasPending, fetchSnippets]);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".dash-page-title", { y: 20, opacity: 0, duration: 0.6, ease: "power3.out" });
-      gsap.from(".dash-welcome", { y: 15, opacity: 0, duration: 0.5, delay: 0.1, ease: "power3.out" });
-      gsap.from(".dash-stat-card", {
-        y: 35,
-        opacity: 0,
-        scale: 0.96,
-        duration: 0.55,
-        stagger: 0.1,
-        delay: 0.15,
-        ease: "back.out(1.4)",
-        clearProps: "transform,opacity",
-      });
-      gsap.from(".dash-section-card", {
-        y: 25,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.12,
-        delay: 0.35,
-        ease: "power2.out",
-        clearProps: "transform,opacity",
-      });
-    }, dashRef);
-
-    return () => ctx.revert();
-  }, []);
 
   const metrics = useMemo(() => {
     const total = snippets.length;
@@ -212,25 +179,25 @@ export default function Dashboard() {
   const tsPercent = metrics.total > 0 ? 100 - jsPercent : 0;
 
   return (
-    <div className="custom-bg min-vh-100 text" ref={dashRef} data-bs-theme="dark">
-      <div className="container py-5">
-        <div className="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-5">
+    <div className="app-page">
+      <div className="container page-container">
+        <div className="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
           <div>
-            <h1 className="dash-page-title fw-bold mb-1">Dashboard</h1>
-            <p className="dash-welcome mb-0">
+            <h1 className="page-title">Dashboard</h1>
+            <p className="page-subtitle">
               {user ? `Welcome back, ${user.name}` : "Your AI code review workspace"}
               {hasPending && (
-                <span className="badge bg-warning text-dark ms-2 align-middle">
-                  <span className="spinner-border spinner-border-sm me-1" style={{ width: "0.7rem", height: "0.7rem" }} />
+                <span className="status-badge status-pending ms-2 align-middle">
+                  <span className="spinner-border spinner-border-sm" style={{ width: "0.7rem", height: "0.7rem" }} />
                   AI analyzing...
                 </span>
               )}
             </p>
           </div>
-          <div className="d-flex align-items-center gap-2">
+          <div className="d-flex align-items-center flex-wrap gap-2">
             <button
               type="button"
-              className="btn btn-sm dash-outline-btn px-3 py-2"
+              className="btn-surface-outline"
               onClick={() => void fetchSnippets(true)}
               disabled={refreshing}
               title="Refresh live stats"
@@ -239,7 +206,7 @@ export default function Dashboard() {
             </button>
             <button
               type="button"
-              className="action-button button_hover text-white px-3 py-2 border-0 rounded-pill"
+              className="btn-accent"
               onClick={() => setShowQuickAnalyze((v) => !v)}
             >
               {showQuickAnalyze ? "Close Quick Analyze" : "Quick Analyze"}
@@ -255,10 +222,10 @@ export default function Dashboard() {
         )}
 
         {showQuickAnalyze && (
-          <div className="dash-section-card mb-5 dash-quick-drawer">
-            <div className="d-flex justify-content-between align-items-center mb-3">
+          <div className="dash-section-card mb-4 dash-quick-drawer">
+            <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
               <h2 className="dash-section-title mb-0">Quick Paste &amp; AI Review</h2>
-              <small className="text-secondary">Analyze directly without leaving the dashboard</small>
+              <small className="text-subtle-token">Analyze directly without leaving the dashboard</small>
             </div>
             {quickError && (
               <div className="alert alert-danger py-2" role="alert">
@@ -300,7 +267,7 @@ export default function Dashboard() {
               <div className="d-flex justify-content-end gap-2">
                 <button
                   type="button"
-                  className="btn btn-sm dash-outline-btn px-3"
+                  className="btn-surface-outline"
                   onClick={() => setShowQuickAnalyze(false)}
                 >
                   Cancel
@@ -308,7 +275,7 @@ export default function Dashboard() {
                 <button
                   type="submit"
                   disabled={quickSubmitting}
-                  className="action-button button_hover text-white px-4 py-2 border-0 rounded-pill"
+                  className="btn-accent"
                 >
                   {quickSubmitting ? "Submitting..." : "Run AI Review"}
                 </button>
@@ -317,7 +284,7 @@ export default function Dashboard() {
           </div>
         )}
 
-        <div className="row g-4 mb-5">
+        <div className="row g-3 g-md-4 mb-4">
           <div className="col-md-4">
             <button
               type="button"
@@ -330,13 +297,13 @@ export default function Dashboard() {
                 statusFilter === "all" && langFilter === "all" ? "dash-stat-active" : ""
               }`}
             >
-              <div className="d-flex justify-content-between align-items-start">
-                <div className="dash-stat-icon dash-stat-icon-purple">
+              <div className="d-flex justify-content-between align-items-center mb-3">
+                <div className="dash-stat-icon">
                   <CodeIcon />
                 </div>
                 <span className="dash-stat-hint">Click to show all</span>
               </div>
-              <p className="dash-stat-label mb-1">Total Snippets</p>
+              <p className="dash-stat-label">Total Snippets</p>
               <div className="dash-stat-value">{loading ? "..." : metrics.total}</div>
             </button>
           </div>
@@ -349,15 +316,15 @@ export default function Dashboard() {
                 statusFilter === "analyzed" ? "dash-stat-active" : ""
               }`}
             >
-              <div className="d-flex justify-content-between align-items-start">
-                <div className="dash-stat-icon dash-stat-icon-cyan">
+              <div className="d-flex justify-content-between align-items-center mb-3">
+                <div className="dash-stat-icon">
                   <SearchIcon />
                 </div>
                 <span className="dash-stat-hint">
                   {metrics.pendingCount > 0 ? `${metrics.pendingCount} pending` : "Click to filter"}
                 </span>
               </div>
-              <p className="dash-stat-label mb-1">Analyzed Reviews</p>
+              <p className="dash-stat-label">Analyzed Reviews</p>
               <div className="dash-stat-value">{loading ? "..." : metrics.analyzedCount}</div>
             </button>
           </div>
@@ -373,20 +340,20 @@ export default function Dashboard() {
                 sortOrder !== "newest" ? "dash-stat-active" : ""
               }`}
             >
-              <div className="d-flex justify-content-between align-items-start">
-                <div className="dash-stat-icon dash-stat-icon-amber">
+              <div className="d-flex justify-content-between align-items-center mb-3">
+                <div className="dash-stat-icon">
                   <TrendIcon />
                 </div>
                 <span className="dash-stat-hint">
                   {sortOrder === "score-desc" ? "Sorted: High → Low" : "Click to sort by score"}
                 </span>
               </div>
-              <p className="dash-stat-label mb-1">Average Score</p>
+              <p className="dash-stat-label">Average Score</p>
               <div className="d-flex align-items-baseline gap-2">
                 <div className="dash-stat-value">
                   {loading ? "..." : metrics.avgScore !== null ? `${metrics.avgScore}` : "--"}
                 </div>
-                {metrics.avgScore !== null && <span className="text-secondary small">/ 100</span>}
+                {metrics.avgScore !== null && <span className="text-subtle-token small">/ 100</span>}
               </div>
               {metrics.avgScore !== null && (
                 <div className="dash-progress-track mt-2">
@@ -397,13 +364,13 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="row g-4 mb-5">
+        <div className="row g-4">
           <div className="col-lg-8">
             <div className="dash-section-card h-100 d-flex flex-column">
               <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                 <div className="d-flex align-items-center gap-2">
                   <h2 className="dash-section-title mb-0">Recent Snippets</h2>
-                  <span className="badge bg-secondary bg-opacity-25 text-secondary">
+                  <span className="status-badge status-neutral tabular-nums">
                     {filteredSnippets.length}
                   </span>
                 </div>
@@ -458,7 +425,7 @@ export default function Dashboard() {
                   {snippets.length === 0 ? (
                     <button
                       type="button"
-                      className="action-button button_hover text-white px-4 py-2 border-0 rounded-pill"
+                      className="btn-accent"
                       onClick={() => setShowQuickAnalyze(true)}
                     >
                       Paste Your First Snippet
@@ -466,7 +433,7 @@ export default function Dashboard() {
                   ) : (
                     <button
                       type="button"
-                      className="btn btn-sm dash-outline-btn px-3"
+                      className="btn-surface-outline"
                       onClick={() => {
                         setSearch("");
                         setStatusFilter("all");
@@ -495,23 +462,23 @@ export default function Dashboard() {
                     >
                       <div className="d-flex flex-column min-w-0">
                         <div className="d-flex align-items-center gap-2 flex-wrap">
-                          <span className="fw-semibold text-truncate dash-snippet-title">
+                          <span className="text-truncate dash-snippet-title">
                             {s.title}
                           </span>
-                          <span className="badge dash-lang-pill">
+                          <span className="lang-badge">
                             {s.language === "typescript" ? "TS" : "JS"}
                           </span>
-                          <span className={`badge ${STATUS_BADGE[s.status]}`}>
+                          <span className={`status-badge ${STATUS_BADGE[s.status]}`}>
                             {s.status === "pending" && (
                               <span
-                                className="spinner-border spinner-border-sm me-1"
+                                className="spinner-border spinner-border-sm"
                                 style={{ width: "0.65rem", height: "0.65rem" }}
                               />
                             )}
                             {s.status}
                           </span>
                         </div>
-                        <small className="text-secondary mt-1">
+                        <small className="text-subtle-token mt-1">
                           {new Date(s.createdAt).toLocaleString()}
                         </small>
                       </div>
@@ -520,15 +487,15 @@ export default function Dashboard() {
                         className="d-flex align-items-center gap-2"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <span className="fw-semibold">
+                        <span className="fw-semibold small tabular-nums me-1">
                           {s.score !== null ? `${s.score}/100` : "--"}
                         </span>
-                        <Link to={`/snippets/${s.id}`} className="btn btn-sm dash-outline-btn px-3">
+                        <Link to={`/snippets/${s.id}`} className="btn-surface-outline">
                           Review
                         </Link>
                         <button
                           type="button"
-                          className="btn btn-sm btn-outline-danger px-3"
+                          className="btn-danger-outline"
                           disabled={deletingId === s.id}
                           onClick={() => void handleDelete(s.id, s.title)}
                         >
@@ -539,7 +506,7 @@ export default function Dashboard() {
                   ))}
                   {filteredSnippets.length > 6 && (
                     <div className="text-center pt-2">
-                      <Link to="/snippets" className="link-info text-decoration-none small fw-semibold">
+                      <Link to="/snippets" className="link-accent small">
                         View all {filteredSnippets.length} snippets &rarr;
                       </Link>
                     </div>
@@ -551,18 +518,12 @@ export default function Dashboard() {
 
           <div className="col-lg-4 d-flex flex-column gap-4">
             <div className="dash-section-card">
-              <h2 className="dash-section-title mb-3">Quick Actions</h2>
+              <h2 className="dash-section-title">Quick Actions</h2>
               <div className="d-grid gap-2">
-                <Link
-                  to="/upload"
-                  className="text action-button button_hover text-white px-4 py-2 border-0 rounded-pill text-decoration-none text-center dash-cta-btn"
-                >
+                <Link to="/upload" className="btn-accent w-100">
                   Upload File / Full Editor
                 </Link>
-                <Link
-                  to="/snippets"
-                  className="btn btn-outline-light text-center dash-cta-btn dash-outline-btn"
-                >
+                <Link to="/snippets" className="btn-surface-outline w-100">
                   View All Snippets
                 </Link>
               </div>
@@ -574,7 +535,7 @@ export default function Dashboard() {
                 {langFilter !== "all" && (
                   <button
                     type="button"
-                    className="btn btn-link btn-sm p-0 text-decoration-none link-info"
+                    className="btn btn-link btn-sm p-0 link-accent"
                     onClick={() => setLangFilter("all")}
                   >
                     Reset
@@ -584,8 +545,8 @@ export default function Dashboard() {
 
               <div className="mb-4">
                 <div className="d-flex justify-content-between small mb-2">
-                  <span className="text-secondary">Languages (click to filter)</span>
-                  <span className="text-secondary">
+                  <span className="text-subtle-token">Languages (click to filter)</span>
+                  <span className="text-subtle-token tabular-nums">
                     {metrics.jsCount} JS · {metrics.tsCount} TS
                   </span>
                 </div>
@@ -600,7 +561,7 @@ export default function Dashboard() {
                   >
                     <div className="d-flex justify-content-between small mb-1">
                       <span className="fw-semibold">JavaScript</span>
-                      <span>{jsPercent}%</span>
+                      <span className="tabular-nums">{jsPercent}%</span>
                     </div>
                     <div className="dash-progress-track">
                       <div className="dash-progress-fill" style={{ width: `${jsPercent}%` }} />
@@ -616,7 +577,7 @@ export default function Dashboard() {
                   >
                     <div className="d-flex justify-content-between small mb-1">
                       <span className="fw-semibold">TypeScript</span>
-                      <span>{tsPercent}%</span>
+                      <span className="tabular-nums">{tsPercent}%</span>
                     </div>
                     <div className="dash-progress-track">
                       <div className="dash-progress-fill" style={{ width: `${tsPercent}%` }} />
@@ -626,19 +587,25 @@ export default function Dashboard() {
               </div>
 
               <div>
-                <div className="small text-secondary mb-2">Review Quality Breakdown</div>
+                <div className="small text-subtle-token mb-2">Review Quality Breakdown</div>
                 <div className="d-flex justify-content-between gap-2 text-center">
                   <div className="dash-mini-metric flex-fill">
-                    <div className="fw-bold fs-5">{metrics.highCount}</div>
-                    <small className="text-secondary">80+</small>
+                    <div className="fw-semibold fs-5 tabular-nums" style={{ color: "var(--status-success-text)" }}>
+                      {metrics.highCount}
+                    </div>
+                    <small className="text-subtle-token">80+</small>
                   </div>
                   <div className="dash-mini-metric flex-fill">
-                    <div className="fw-bold fs-5">{metrics.mediumCount}</div>
-                    <small className="text-secondary">60–79</small>
+                    <div className="fw-semibold fs-5 tabular-nums" style={{ color: "var(--status-warning-text)" }}>
+                      {metrics.mediumCount}
+                    </div>
+                    <small className="text-subtle-token">60–79</small>
                   </div>
                   <div className="dash-mini-metric flex-fill">
-                    <div className="fw-bold fs-5">{metrics.lowCount}</div>
-                    <small className="text-secondary">&lt; 60</small>
+                    <div className="fw-semibold fs-5 tabular-nums" style={{ color: "var(--status-danger-text)" }}>
+                      {metrics.lowCount}
+                    </div>
+                    <small className="text-subtle-token">&lt; 60</small>
                   </div>
                 </div>
               </div>

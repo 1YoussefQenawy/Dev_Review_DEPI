@@ -7,10 +7,10 @@ import { highlightCodeLine } from "../../utils/codeHighlighter";
 import type { Review, Snippet } from "../../types";
 
 function scoreClass(score: number | null) {
-  if (score === null) return "bg-secondary";
-  if (score >= 80) return "bg-success";
-  if (score >= 60) return "bg-warning text-dark";
-  return "bg-danger";
+  if (score === null) return "status-neutral";
+  if (score >= 80) return "status-analyzed";
+  if (score >= 60) return "status-pending";
+  return "status-failed";
 }
 
 export default function SnippetDetails() {
@@ -80,21 +80,21 @@ export default function SnippetDetails() {
 
   if (loading) {
     return (
-      <div className="custom-bg min-vh-100 text text-center py-5" data-bs-theme="dark">
+      <div className="app-page text-center py-5">
         <div className="spinner-border" role="status" />
-        <p className="mt-3 mb-0">Loading snippet...</p>
+        <p className="text-muted-token mt-3 mb-0">Loading snippet...</p>
       </div>
     );
   }
 
   if (error || !snippet) {
     return (
-      <div className="custom-bg min-vh-100 text" data-bs-theme="dark">
-        <div className="container py-4">
+      <div className="app-page">
+        <div className="container page-container">
           <div className="alert alert-danger" role="alert">
             {error || "Snippet not found"}
           </div>
-          <Link to="/snippets" className="link-info">
+          <Link to="/snippets" className="link-accent">
             Back to snippets
           </Link>
         </div>
@@ -103,74 +103,68 @@ export default function SnippetDetails() {
   }
 
   return (
-    <div className="custom-bg min-vh-100 text" data-bs-theme="dark">
-      <div className="container py-4">
-        <Link to="/snippets" className="link-info text-decoration-none">
+    <div className="app-page">
+      <div className="container page-container">
+        <Link to="/snippets" className="back-link">
           &larr; Back to snippets
         </Link>
 
-        <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 my-3">
+        <div className="d-flex justify-content-between align-items-start flex-wrap gap-3 my-3">
           <div>
-            <h1 className="fw-bold mb-1 text-break">{snippet.title}</h1>
-            <small className="text-secondary">
-              {snippet.language} · {new Date(snippet.createdAt).toLocaleDateString()}
-            </small>
+            <h1 className="page-title text-break">{snippet.title}</h1>
+            <div className="d-flex align-items-center gap-2 mt-2">
+              <span className="lang-badge">
+                {snippet.language === "typescript" ? "TS" : "JS"}
+              </span>
+              <small className="text-subtle-token">
+                {new Date(snippet.createdAt).toLocaleDateString()}
+              </small>
+            </div>
           </div>
-          <span className={`badge fs-5 ${scoreClass(review?.score ?? snippet.score)}`}>
+          <span className={`score-pill ${scoreClass(review?.score ?? snippet.score)}`}>
             Score: {review?.score ?? snippet.score ?? "--"}
           </span>
         </div>
 
         <section className="mb-4">
-          <h2 className="h4 mb-3">Code</h2>
-          <div className="vscode-window rounded-3 overflow-hidden shadow-lg border border-secondary border-opacity-25">
-            <div className="vscode-header d-flex align-items-center justify-content-between px-3 py-2">
-              <div className="d-flex align-items-center gap-2">
-                <span className="vscode-dot vscode-dot-red"></span>
-                <span className="vscode-dot vscode-dot-yellow"></span>
-                <span className="vscode-dot vscode-dot-green"></span>
-                <span className="vscode-tab ms-2">{snippet.title}</span>
-              </div>
-              <span className="vscode-lang-badge text-secondary small font-monospace">
-                {snippet.language}
-              </span>
+          <h2 className="section-heading-sm mb-3">Code</h2>
+          <div className="code-window">
+            <div className="code-window-header">
+              <span className="code-window-title">{snippet.title}</span>
+              <span className="code-window-lang">{snippet.language}</span>
             </div>
             <pre
-              className="p-3 mb-0 vscode-code-body"
-              style={{ overflowX: "auto", maxHeight: 440 }}
+              className="code-window-body"
+              style={{ maxHeight: 440 }}
             >
               {snippet.code.split("\n").map((line, i) => (
                 <div
                   key={i}
-                  style={
-                    issueLines.has(i + 1)
-                      ? {
-                          backgroundColor: "rgba(245, 158, 11, 0.18)",
-                          borderLeft: "3px solid #F59E0B",
-                        }
-                      : { borderLeft: "3px solid transparent" }
-                  }
-                  className="vscode-code-line d-flex"
+                  className={`code-window-line ${
+                    issueLines.has(i + 1) ? "code-window-line-issue" : ""
+                  }`}
                 >
-                  <span className="vscode-line-num me-3 user-select-none">
-                    {String(i + 1).padStart(3, " ")}
+                  <span className="code-line-num">
+                    {i + 1}
                   </span>
-                  <span className="vscode-code-text">{highlightCodeLine(line)}</span>
+                  <span className="code-line-text">{highlightCodeLine(line)}</span>
                 </div>
               ))}
             </pre>
           </div>
           {issueLines.size > 0 && (
-            <small className="text-secondary">Highlighted lines have style issues.</small>
+            <small className="text-subtle-token d-block mt-2">
+              Highlighted lines have style issues.
+            </small>
           )}
         </section>
 
         <section>
-          <h2 className="h4 mb-3">AI Review</h2>
+          <h2 className="section-heading-sm mb-3">AI Review</h2>
           {reviewLoading ? (
-            <div className="text-center py-4">
+            <div className="surface-card text-center py-5">
               <div className="spinner-border" role="status" />
-              <p className="mt-3 mb-0">Analyzing your code...</p>
+              <p className="text-muted-token mt-3 mb-0">Analyzing your code...</p>
             </div>
           ) : reviewError || !review ? (
             <div className="alert alert-warning" role="alert">

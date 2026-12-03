@@ -17,7 +17,7 @@ const COLORS: Record<CodeNode["type"], string> = {
 
 export default function CodeStructureGraph({ nodes, edges }: Props) {
   if (nodes.length === 0) {
-    return <p className="mb-0">No structure detected.</p>;
+    return <p className="text-muted-token mb-0">No structure detected.</p>;
   }
 
   const cx = W / 2;
@@ -38,10 +38,11 @@ export default function CodeStructureGraph({ nodes, edges }: Props) {
   });
 
   return (
-    <div>
+    <div className="structure-graph-container">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-100"
+        style={{ maxHeight: 420 }}
         role="img"
         aria-label="Code structure graph"
       >
@@ -55,7 +56,7 @@ export default function CodeStructureGraph({ nodes, edges }: Props) {
             markerHeight="6"
             orient="auto-start-reverse"
           >
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#9CA3AF" />
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--border-strong)" />
           </marker>
         </defs>
 
@@ -72,35 +73,35 @@ export default function CodeStructureGraph({ nodes, edges }: Props) {
             <line
               key={`${e.from}-${e.to}-${i}`}
               className="graph-edge"
-              style={{ animationDelay: `${i * 80}ms` }}
               x1={a.x + (dx / len) * R}
               y1={a.y + (dy / len) * R}
               x2={b.x - (dx / len) * (R + 4)}
               y2={b.y - (dy / len) * (R + 4)}
-              stroke="#9CA3AF"
               strokeWidth={1.5}
               markerEnd="url(#arrow)"
             />
           );
         })}
 
-        {nodes.map((n, i) => {
+        {nodes.map((n) => {
           const p = positions.get(n.id);
           if (!p) return null;
           const label = n.name.length > 14 ? n.name.slice(0, 13) + "…" : n.name;
 
           return (
-            <g
-              key={n.id}
-              className="graph-node"
-              style={{ animationDelay: `${i * 80}ms` }}
-            >
-              <circle cx={p.x} cy={p.y} r={R} fill={COLORS[n.type]} />
+            <g key={n.id} className="graph-node">
+              <circle
+                cx={p.x}
+                cy={p.y}
+                r={R}
+                fill={COLORS[n.type]}
+                stroke="var(--bg-surface)"
+                strokeWidth={2}
+              />
               <text
                 x={p.x}
-                y={p.y + R + 16}
+                y={p.y + R + 18}
                 textAnchor="middle"
-                fill="#E5E7EB"
                 fontSize={12}
               >
                 {label}
@@ -113,12 +114,12 @@ export default function CodeStructureGraph({ nodes, edges }: Props) {
         })}
       </svg>
 
-      <div className="d-flex gap-3 justify-content-center mt-2 small">
+      <div className="d-flex gap-4 justify-content-center mt-2 pt-2 border-top small text-muted-token">
         {(Object.keys(COLORS) as CodeNode["type"][]).map((type) => (
-          <span key={type}>
+          <span key={type} className="d-inline-flex align-items-center text-capitalize">
             <span
-              className="d-inline-block rounded-circle me-1"
-              style={{ width: 10, height: 10, backgroundColor: COLORS[type] }}
+              className="d-inline-block me-2"
+              style={{ width: 10, height: 10, borderRadius: "2px", backgroundColor: COLORS[type] }}
             />
             {type}
           </span>

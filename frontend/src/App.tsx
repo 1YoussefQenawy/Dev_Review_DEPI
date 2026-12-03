@@ -13,23 +13,25 @@ import SnippetDetails from './Components/SnippetDetails/SnippetDetails';
 
 function App() {
   return (
-    <>
+    <div className="app-shell">
       <Navbar />
-      <Routes>
-        <Route path="/" element={<Navigate to="/main_page" replace />} />
-        <Route path="/main_page" element={<Main_page />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+      <main className="app-main">
+        <Routes>
+          <Route path="/" element={<Navigate to="/main_page" replace />} />
+          <Route path="/main_page" element={<Main_page />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
 
-        <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/upload" element={<CodeUpload />} />
-          <Route path="/snippets" element={<SnippetsList />} />
-          <Route path="/snippets/:id" element={<SnippetDetails />} />
-        </Route>
-      </Routes>
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/upload" element={<CodeUpload />} />
+            <Route path="/snippets" element={<SnippetsList />} />
+            <Route path="/snippets/:id" element={<SnippetDetails />} />
+          </Route>
+        </Routes>
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }
 

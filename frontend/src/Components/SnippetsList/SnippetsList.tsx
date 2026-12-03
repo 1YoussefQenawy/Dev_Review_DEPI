@@ -5,9 +5,9 @@ import { ApiError } from "../../services/api";
 import type { Snippet, SnippetStatus } from "../../types";
 
 const BADGE: Record<SnippetStatus, string> = {
-  analyzed: "bg-success",
-  pending: "bg-warning text-dark",
-  failed: "bg-danger",
+  analyzed: "status-analyzed",
+  pending: "status-pending",
+  failed: "status-failed",
 };
 
 export default function SnippetsList() {
@@ -58,14 +58,11 @@ export default function SnippetsList() {
   };
 
   return (
-    <div className="custom-bg min-vh-100 text" data-bs-theme="dark">
-      <div className="container py-4">
-        <div className="d-flex justify-content-between align-items-center mb-4">
-          <h1 className="fw-bold mb-0">My Snippets</h1>
-          <Link
-            to="/upload"
-            className="action-button button_hover text-white px-4 py-2 rounded-pill text-decoration-none"
-          >
+    <div className="app-page">
+      <div className="container page-container">
+        <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+          <h1 className="page-title">My Snippets</h1>
+          <Link to="/upload" className="btn-accent">
             Upload New Code
           </Link>
         </div>
@@ -103,11 +100,11 @@ export default function SnippetsList() {
         {loading ? (
           <div className="text-center py-5">
             <div className="spinner-border" role="status" />
-            <p className="mt-3 mb-0">Loading snippets...</p>
+            <p className="text-muted-token mt-3 mb-0">Loading snippets...</p>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="cards-sidebar p-4 rounded-3 shadow-sm text-center">
-            <p className="mb-0">
+          <div className="surface-card p-5 text-center">
+            <p className="text-muted-token mb-0">
               {snippets.length === 0
                 ? "No snippets yet. Upload your first one!"
                 : "No snippets match your search."}
@@ -117,28 +114,33 @@ export default function SnippetsList() {
           <div className="row g-3">
             {filtered.map((s) => (
               <div className="col-md-6 col-lg-4" key={s.id}>
-                <div className="cards-sidebar p-3 rounded-3 shadow-sm h-100 d-flex flex-column">
-                  <div className="d-flex justify-content-between align-items-start mb-2">
+                <div className="snippet-card h-100 d-flex flex-column">
+                  <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
                     <Link
                       to={`/snippets/${s.id}`}
-                      className="fw-semibold text-decoration-none link-info text-break"
+                      className="snippet-card-title"
                     >
                       {s.title}
                     </Link>
-                    <span className={`badge ${BADGE[s.status]} ms-2`}>{s.status}</span>
+                    <span className={`status-badge ${BADGE[s.status]}`}>{s.status}</span>
                   </div>
 
-                  <small className="text-secondary mb-3">
-                    {s.language} · {new Date(s.createdAt).toLocaleDateString()}
-                  </small>
+                  <div className="d-flex align-items-center gap-2 mb-3">
+                    <span className="lang-badge">
+                      {s.language === "typescript" ? "TS" : "JS"}
+                    </span>
+                    <small className="text-subtle-token">
+                      {new Date(s.createdAt).toLocaleDateString()}
+                    </small>
+                  </div>
 
-                  <div className="mt-auto d-flex justify-content-between align-items-center">
-                    <span>
-                      Score: <strong>{s.score ?? "--"}</strong>
+                  <div className="snippet-card-footer d-flex justify-content-between align-items-center">
+                    <span className="text-muted-token small tabular-nums">
+                      Score: <strong className="text-primary-token">{s.score ?? "--"}</strong>
                     </span>
                     <button
                       type="button"
-                      className="btn btn-sm btn-outline-danger"
+                      className="btn-danger-outline"
                       onClick={() => handleDelete(s.id)}
                     >
                       Delete
