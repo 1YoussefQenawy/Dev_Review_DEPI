@@ -50,7 +50,7 @@ export default function Navbar() {
     <BsNavbar expand="lg" className="app-navbar">
       <Container>
         <BsNavbar.Brand as={NavLink} to="/main_page" className="navbar-brand-styled">
-          DevReview <span className="navbar-brand-accent">AI</span>
+          DevReview AI
         </BsNavbar.Brand>
 
         <BsNavbar.Toggle aria-controls="main-nav" className="custom-navbar-toggler">

@@ -392,7 +392,7 @@ textarea#code:focus,
 }
 
 .navbar-brand-styled {
-  color: var(--text-primary) !important;
+  color: #FFFFFF !important;
   font-weight: 600;
   font-size: 1.0625rem;
   letter-spacing: -0.02em;
@@ -400,13 +400,20 @@ textarea#code:focus,
   padding: 0.25rem 0;
 }
 
+.navbar-brand-styled:hover,
+.navbar-brand-styled:focus {
+  color: #FFFFFF !important;
+}
+
 .navbar-brand-styled:hover {
-  color: var(--text-primary) !important;
   opacity: 0.9;
 }
 
-.navbar-brand-accent {
-  color: var(--accent-text);
+/* Keep the brand legible against the white navbar surface in light mode */
+html.light-mode .navbar-brand-styled,
+html.light-mode .navbar-brand-styled:hover,
+html.light-mode .navbar-brand-styled:focus {
+  color: var(--text-primary) !important;
 }
 
 .navbar-nav .nav-item-colored,
