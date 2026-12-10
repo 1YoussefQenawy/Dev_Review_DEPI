@@ -5,8 +5,8 @@ export interface AuthContextValue {
   user: User | null;
   isAuthenticated: boolean;
   sessionExpired: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, password: string) => Promise<void>;
+  login: (identifier: string, password: string) => Promise<void>;
+  register: (name: string, username: string, email: string, password: string) => Promise<void>;
   logout: () => void;
 }
 

@@ -80,28 +80,33 @@ export async function request<T>(path: string, options: RequestInit = {}): Promi
 const wait = (ms = 400) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const authApi = {
-  login: async (email: string, password: string): Promise<AuthResponse> => {
+  login: async (identifier: string, password: string): Promise<AuthResponse> => {
     if (USE_MOCK) {
       await wait();
       return {
         token: "mock-token",
-        user: { id: "1", name: email.split("@")[0], email },
+        user: { id: "1", name: identifier.split("@")[0], email: identifier },
       };
     }
     return request<AuthResponse>("/auth/login", {
       method: "POST",
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ identifier, email: identifier, password }),
     });
   },
 
-  register: async (name: string, email: string, password: string): Promise<AuthResponse> => {
+  register: async (
+    name: string,
+    username: string,
+    email: string,
+    password: string,
+  ): Promise<AuthResponse> => {
     if (USE_MOCK) {
       await wait();
-      return { token: "mock-token", user: { id: "1", name, email } };
+      return { token: "mock-token", user: { id: "1", name, username, email } };
     }
     return request<AuthResponse>("/auth/register", {
       method: "POST",
-      body: JSON.stringify({ name, email, password }),
+      body: JSON.stringify({ name, username, email, password }),
     });
   },
 };

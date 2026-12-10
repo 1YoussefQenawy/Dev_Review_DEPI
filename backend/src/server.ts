@@ -34,8 +34,8 @@ app.get("/", (_req, res) => {
 // ─── Auth routes ────────────────────────────────────────────────────
 app.post("/api/auth/register", async (req, res) => {
   try {
-    const { email, password, name } = req.body;
-    const result = await registerUser(email, password, name);
+    const { email, username, password, name } = req.body;
+    const result = await registerUser(email, password, name, username);
     res.status(201).json(result);
   } catch (e) {
     const status = e instanceof AuthError ? e.status : 409;
@@ -45,8 +45,8 @@ app.post("/api/auth/register", async (req, res) => {
 
 app.post("/api/auth/login", async (req, res) => {
   try {
-    const { email, password } = req.body;
-    const { token, user } = await loginUser(email, password);
+    const { identifier, email, password } = req.body;
+    const { token, user } = await loginUser(identifier ?? email, password);
     res.status(200).json({ token, user });
   } catch (e) {
     const status = e instanceof AuthError ? e.status : 401;

@@ -49,12 +49,12 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     setSessionExpired(expired);
   }, []);
 
-  const login = async (email: string, password: string) => {
-    save(await authApi.login(email, password));
+  const login = async (identifier: string, password: string) => {
+    save(await authApi.login(identifier, password));
   };
 
-  const register = async (name: string, email: string, password: string) => {
-    save(await authApi.register(name, email, password));
+  const register = async (name: string, username: string, email: string, password: string) => {
+    save(await authApi.register(name, username, email, password));
   };
 
   const logout = useCallback(() => {
